@@ -1,29 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The MECH Empire</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="style.css" rel="stylesheet">
-    <style>
-        
-    </style>
-    <body>
+    </head>
+    <body class="page-flights" id="top">
         <section>
             <div class="container">
-            <div class="container">
-                <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+                <header class="site-header d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
                     <div class="col-md-3 mb-2 mb-md-0">
-                        <a href="/" class="d-inline-flex link-body-emphasis text-decoration-none">
-                            <svg class="bi" width="40" height="32" role="img" aria-label="Bootstrap">
-                                <use xlink:href="#bootstrap"></use>
-                            </svg>
-                        </a>
+                        <a href="./index.html" class="empire-brand" aria-label="The MECH Empire — Home"><span class="mech-mark" aria-hidden="true">M</span><span>MECH EMPIRE</span></a>
                     </div>
                     <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-                        <li><a href="./index.html" class="nav-link px-2 link-secondary">Home</a></li>
-                        <li><a href="./flights.html" class="nav-link px-2">Flights</a></li>
+                        <li><a href="./index.html" class="nav-link px-2">Home</a></li>
+                        <li><a href="./flights.html" class="nav-link px-2 active" aria-current="page">Flights</a></li>
                         <li><a href="./charter.html" class="nav-link px-2">Charter</a></li>
                         <li><a href="./history.html" class="nav-link px-2">History</a></li>
                         <li><a href="./sop.html" class="nav-link px-2">SoP</a></li>
@@ -31,9 +24,9 @@
                 </header>
             </div>
         </section>
-        <div class="px-4 py-5 my-5 text-center">
+        <main class="content-shell px-4 py-5 my-5 text-center">
             <h1>Flights</h1>
-            <div class="col-lg-6 mx-auto">
+            <div class="flight-directory col-lg-6 mx-auto">
                 <p class="lead mb-4">
                     Over time, the Flights of MECH have each developed their own unique personality and outlook on the purification of the flesh. Each takes this goal as their own and modifies it to fit their needs, though not to destroy the unity of the Empire as a whole. Though some flights may seem to clash with one another, each member of each flight knows that every MECH plays a part in the domination of the Empire. As the saying from an ancient civilization goes .. "From many, one".. MECH is comprised of many, but MECH is and always will be MECH. United in purpose, united in blood.
                 </p>
@@ -41,9 +34,9 @@
                     Cadets will be permanently assigned to a Flight upon passing their Scan and reaching the rank of Soldier. Each Flight has its own assigned uniform colors. Transferring between flights is only allowed under unusual circumstances. All transfers must be approved by the Grand Admiral.
                 </p>
                 <p>
-                    Monks    Falcons    Mercs    Scourge    Malice    Hawks    Demons    Immortals    Angels    Dreams    Guardians
+                    <a href="#napalmmonks">Monks</a>    <a href="#falcons">Falcons</a>    <a href="#mercs">Mercs</a>    <a href="#scourge">Scourge</a>    <a href="#malice">Malice</a>    <a href="#firehawks">Hawks</a>    <a href="#demons">Demons</a>    <a href="#immortals">Immortals</a>    <a href="#angels">Angels</a>    <a href="#dreams">Dreams</a>    <a href="#guardians">Guardians</a>
                 </p>
-                <div class="napalmmonks">
+                <div class="napalmmonks flight-card" id="napalmmonks">
                 <h3>First Flight - Napalm Monks</h3>
                 <p><strong>Motto:</strong> "Peace through purification"</p>
                 <p><strong>Napalm:</strong> flammable and volatile substance</p>
@@ -74,7 +67,7 @@
                     <br>
                 <a href="#top">top</a>
                 </div> 
-                <div class="falcons">
+                <div class="falcons flight-card" id="falcons">
                 <h3>Second Flight - Emerald Falcons</h3>
                 <p><strong>Motto:</strong> "Only the strong survive"</p>
                 <p><strong>Emerald:</strong> hard and semiprecious stone</p>
@@ -98,7 +91,7 @@
                     <br>
                 <a href="#top">top</a>
                 </div>
-                <div class="mercs">
+                <div class="mercs flight-card" id="mercs">
                 <h3>Third Flight - Shadow Mercs</h3>
                 <p><strong>Motto:</strong> "Beware of that which you cannot see"</p>
                 <p><strong>Shadow:</strong> to hide, follow, spirit/ghost/shade</p>
@@ -125,7 +118,7 @@
                 <a href="#top">top</a>
                 </div>
                 
-                <div class="scourge">
+                <div class="scourge flight-card" id="scourge">
                 <h3>Fourth Flight - Sapphiric Scourge</h3>
                 <p><strong>Motto:</strong> "Attitude makes the MECH"</p>
                 <p><strong>Sapphire:</strong> brilliant and precious, hard and abrasive</p>
@@ -153,7 +146,7 @@
                 <a href="#top">top</a>
                 </div>
                  
-                <div class="malice">
+                <div class="malice flight-card" id="malice">
                 <h3>Fifth Flight - Seraphic Malice</h3>
                 <p><strong>Motto:</strong> "Death to the non-believers"</p>
                 <p><strong>Seraphic:</strong> angel of the highest rank, pure, sublime</p>
@@ -181,7 +174,7 @@
                 <a href="#top">top</a>
                 </div>
 
-                <div class="firehawks">
+                <div class="firehawks flight-card" id="firehawks">
                 <h3>Sixth Flight - Fire Hawks</h3>
                 <p><strong>Motto:</strong> "To war is to live"</p>
                 <p><strong>Fire:</strong> flame, steadfast dedication, painful</p>
@@ -208,7 +201,7 @@
                 <a href="#top">top</a>
                 </div>
 
-                <div class="demons">
+                <div class="demons flight-card" id="demons">
                 <h3>Seventh Flight - Metal Demons</h3>
                 <p><strong>Motto:</strong> "Death awaits ye of little faith"</p>
                 <p><strong>Metal:</strong> extremely hard substance, ardor, courage</p>
@@ -235,7 +228,7 @@
                 <a href="#top">top</a>
                 </div>
 
-                <div class="immortals">
+                <div class="immortals flight-card" id="immortals">
                 <h3>Eighth Flight - Immortals</h3>
                 <p><strong>Motto:</strong> "To live is to die"</p>
                 <p><strong>Immortal:</strong> exempt from death, omnipotent, lacking humanity</p>
@@ -260,7 +253,7 @@
                 <a href="#top">top</a>
                 </div>
 
-                <div class="angels">
+                <div class="angels flight-card" id="angels">
                 <h3>Ninth Flight - Battle Angels</h3>
                 <p><strong>Battle:</strong> fierce, aggressive, unyielding</p>
                 <p><strong>Angels:</strong> spiritual and celestial beings, superior to man in power and intelligence</p>
@@ -283,7 +276,7 @@
                 <a href="#top">top</a>
                 </div>
 
-                <div class="dreams">
+                <div class="dreams flight-card" id="dreams">
                 <h3>Tenth Flight - Steel Dreams</h3>
                 <p><strong>Motto:</strong> "Iron Serenity"</p>
                 <p><strong>Steel:</strong> to make hard strong metal</p>
@@ -305,7 +298,7 @@
                 <a href="#top">top</a>
                 </div>
                 
-                <div class="guardians">
+                <div class="guardians flight-card" id="guardians">
                 <h3>Eleventh Flight - Guardians</h3>
                 <p><strong>Guardians:</strong> protectors, vanguards of justice</p>
                 <p>
@@ -325,15 +318,13 @@
                 <a href="#top">top</a>
                 </div>
             </div>
-          </div>
-        </body>  
+          </main>
           <section>
-            <footer class="py-3 my-4">
+            <footer class="site-footer py-3 my-4">
               
               <p class="text-center text-body-secondary">© 2024 The MECH Empire</p>
             </footer>
           </section>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     </body>
-</head>
 </html>

@@ -1,64 +1,210 @@
+/* MECH Empire — industrial command interface
+   Bootstrap 5.3.3 is retained; these styles also provide a usable offline layout. */
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/BarlowCondensed_700Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Roboto;
+    src: url("assets/fonts/Roboto_400Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+:root {
+    color-scheme: dark;
+    --void: #0a0a0a;
+    --carbon: #141414;
+    --gunmetal: #202226;
+    --steel: #41464d;
+    --silver: #d4d7dc;
+    --muted: #a8adb5;
+    --crimson: #c62828;
+    --signal: #f07878;
+    --bs-body-bg: var(--void);
+    --bs-body-color: var(--silver);
+    --bs-secondary-color: var(--muted);
+    --bs-link-color: var(--signal);
+    --bs-link-hover-color: #ffc1c1;
+    --bs-border-color: var(--steel);
+    --bs-body-font-family: Roboto, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--crimson) #15171a; }
 body {
-    background-color: black;
-    color: white;
-    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--silver);
+    background:
+        radial-gradient(ellipse at 50% 0%, #31323680, transparent 55rem),
+        repeating-linear-gradient(0deg, #9099a106 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(90deg, #9099a106 0 1px, transparent 1px 48px),
+        var(--void);
+    font: 400 16px/1.75 Roboto, Arial, sans-serif;
+    overflow-wrap: break-word;
 }
-h1, h2 {
-    color: red;
-    font-weight: bold;
+::selection { background: #a82222; color: #fff; }
+a { color: var(--signal); text-underline-offset: .25em; }
+a:hover { color: #ffc1c1; }
+a:focus-visible { outline: 2px solid #ff9b9b; outline-offset: 4px; }
+h1,h2,h3 { font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 700; line-height: 1.08; letter-spacing: .035em; margin-top: 0; }
+h1 { color: #f0f1f3; font-size: clamp(3rem, 7vw, 5.5rem) !important; text-transform: uppercase; margin: 0 0 2rem; text-align: center; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: var(--signal); }
+h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+p { margin: 0 0 1.25rem; }
+.lead { font-size: 1.05rem; font-weight: 400; color: var(--silver); line-height: 1.8; }
+.container { max-width: 1200px; width: 100%; margin: 0 auto; padding-inline: 24px; }
+.mx-auto { margin-inline: auto; }
+.text-center { text-align: center; }
+.text-start { text-align: left; }
+body > section:first-child {
+    background: linear-gradient(180deg,#222428,#111214);
+    border-bottom: 2px solid var(--crimson);
+    box-shadow: 0 8px 30px #0005;
 }
-.lead {
-    color: white;
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 18px 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
 }
-
-.historyheader {
-    text-align: center;
+.site-header > div { width: auto; margin: 0 !important; }
+.empire-brand { display: inline-flex; align-items: center; gap: 13px; color: #e9eaec; font: 700 1.6rem/1 "Barlow Condensed",Impact,sans-serif; letter-spacing: .1em; text-decoration: none; white-space: nowrap; }
+.mech-mark {
+    --mark-size: 40px;
+    display: inline-grid; place-items: center;
+    width: var(--mark-size); height: var(--mark-size);
+    flex: none; color: #eff0f3;
+    font: 700 calc(var(--mark-size) * .53)/1 "Barlow Condensed",Impact,sans-serif;
+    background: linear-gradient(140deg, #666b73 0%, #34373c 45%, #202226 100%);
+    border: 2px solid #868b93;
+    clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+    box-shadow: inset 0 0 0 4px #151719, inset 0 -6px 0 var(--crimson);
 }
-
-ul {
-    list-style-type: none;
-  }
-
-  .napalmmonks {
-    color: brown
-  }
-
-  .falcons {
-    color: #50C878
-  }
-
-  .mercs {
-    color: gray
-  }
-
-  .scourge {
-    color:#0F52BA
-  }
-
-  .malice {
-    color:  #7851a9
-  }
-
-  .firehawks {
-    color: orange
-  }
-
-  .demons {
-    color: yellow
-  }
-
-  .immortals {
-    color: red
-  }
-
-  .angels {
-    color: magenta
-  }
-
-  .dreams {
-    color: gold
-  }
-
-  .guardians {
-    color: white
-  }
+.site-header .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 0; margin: 0 !important; list-style: none; width: auto; }
+.site-header .nav-link {
+    display: block; color: var(--muted); text-decoration: none; text-transform: uppercase;
+    font: 700 1.15rem/1.2 "Barlow Condensed",Impact,sans-serif;
+    letter-spacing: .07em; padding: 12px 17px !important;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, background .2s, border-color .2s;
+}
+.site-header .nav-link:hover,.site-header .nav-link.active {
+    color: #fff; background: #ffffff09; border-bottom-color: var(--crimson);
+}
+.site-header .nav-link.active { color: #ff9393; }
+.content-shell, .home-hero { width: 100%; max-width: 1240px; margin: 0 auto !important; padding: clamp(40px,6vw,84px) 24px !important; }
+.home-hero { text-align: center; }
+.hero-emblem { --mark-size: 98px; margin-bottom: 22px; }
+.home-hero h1 { margin-bottom: 10px; font-size: clamp(3.1rem, 8vw, 6.8rem) !important; }
+.home-hero h2 { font-size: clamp(1.35rem, 3vw, 2rem); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 38px; }
+.home-copy, .flight-directory, .document-panel, .operations-manual, .timeline { width: 100%; max-width: 900px; margin-inline: auto; }
+.home-copy {
+    max-width: 880px; padding: clamp(24px,4vw,46px);
+    background: linear-gradient(155deg,#22252a,#141619); border: 1px solid var(--steel);
+    border-top: 3px solid var(--crimson); text-align: left;
+    box-shadow: 0 20px 60px #0004;
+}
+.home-copy p:first-child { color: #fff; font-size: 1.18rem; border-bottom: 1px solid var(--steel); padding-bottom: 1.35rem; font-style: italic; }
+.home-copy p:last-child { margin-bottom: 0 !important; }
+.home-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; max-width: 880px; margin: 20px auto 0; }
+.home-links a {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: linear-gradient(120deg,#23262b,#151719); color: var(--silver);
+    padding: 16px 18px; border: 1px solid var(--steel); border-left: 3px solid var(--crimson);
+    text-decoration: none; text-transform: uppercase; font: 700 1.35rem/1.2 "Barlow Condensed",Impact,sans-serif; letter-spacing: .06em;
+    transition: background .2s,border-color .2s,transform .2s;
+}
+.home-links a span { color: var(--signal); font-family: Arial,sans-serif; font-size: 1rem; }
+.home-links a:hover { border-color: var(--signal); background: #382124; transform: translateY(-2px); }
+/* Flight colors remain exactly as in the original stylesheet. */
+.napalmmonks { --flight: brown; }
+.falcons { --flight: #50C878; }
+.mercs { --flight: gray; }
+.scourge { --flight: #0F52BA; }
+.malice { --flight: #7851a9; }
+.firehawks { --flight: orange; }
+.demons { --flight: yellow; }
+.immortals { --flight: red; }
+.angels { --flight: magenta; }
+.dreams { --flight: gold; }
+.guardians { --flight: white; }
+.flight-directory { text-align: left; }
+.flight-directory > p { color: var(--silver); }
+.flight-directory > p:nth-of-type(3) { color: var(--muted); border-block: 1px solid var(--steel); padding: 12px 0; word-spacing: .4em; }
+.flight-card {
+    position: relative; margin: 24px 0; padding: clamp(22px,4vw,40px);
+    background: linear-gradient(150deg,#24262a,#151719);
+    border: 1px solid var(--steel); border-left: 5px solid var(--flight);
+    box-shadow: 0 12px 25px #0003;
+    color: var(--silver); transition: border-color .2s, box-shadow .2s; scroll-margin-top: 20px;
+}
+.flight-card:hover { border-color: var(--flight); box-shadow: 0 0 22px color-mix(in srgb,var(--flight) 13%,transparent); }
+.flight-card h3 { color: #f0f1f3; padding-bottom: 18px; border-bottom: 1px solid var(--steel); margin-bottom: 22px; }
+.flight-card h3::before { content: ""; display: inline-block; width: .36em; height: .75em; background: var(--flight); margin-right: .35em; }
+.flight-card strong { color: #f0f1f3; }
+.flight-card > a[href="#top"] { display: inline-block; border: 1px solid var(--steel); border-left: 3px solid var(--flight); color: var(--silver); text-decoration: none; padding: 3px 15px; text-transform: uppercase; font-size: .85rem; }
+.flight-card > a[href="#top"]:hover { background: #ffffff12; }
+.document-panel { text-align: left; padding: clamp(22px,4vw,44px); border: 1px solid var(--steel); border-top: 3px solid var(--crimson); background: linear-gradient(155deg,#202226,#141619); }
+.document-panel > .lead { color: var(--muted); font-style: italic; }
+.document-panel h2, .procedure-card h2 { margin: 2.4rem 0 1rem; padding: 0 0 12px 13px; border-left: 3px solid var(--crimson); border-bottom: 1px solid var(--steel); }
+.document-panel h2:first-child { margin-top: 1.5rem; }
+.document-panel ul { padding-left: 1.3rem; list-style: square; }
+.document-panel li { padding-left: .3rem; margin-bottom: .6rem; }
+.document-panel li::marker { color: var(--signal); }
+hr { border: 0; border-top: 1px solid var(--steel); opacity: 1; margin: 1.5rem 0; }
+.historyheader { padding: clamp(38px,6vw,72px) 20px 0; }
+.historyheader h1 { margin-bottom: 0; }
+.history-main > section { margin: 0 auto !important; padding: 32px 24px 64px !important; max-width: 1100px; }
+.timeline { position: relative; text-align: left; border-left: 2px solid var(--steel); padding-left: 27px; }
+.timeline > p { position: relative; margin: 0 0 15px !important; padding: 20px 25px; background: #1d1f23; border: 1px solid #35383e; }
+.timeline > p::before { content: ""; position: absolute; left: -35px; top: 30px; width: 12px; height: 12px; background: var(--steel); border: 2px solid #161719; transform: rotate(45deg); }
+.timeline > p:has(.era-title) { border-top: 2px solid var(--crimson); }
+.timeline > p:has(.era-title)::before { background: var(--signal); }
+.era-title { display: block; color: var(--signal); font: 700 1.8rem/1.15 "Barlow Condensed",Impact,sans-serif; margin: 0 0 14px; }
+.timeline h2 { margin: 30px 0 0; }
+.operations-manual { text-align: left; }
+.procedure-card { background: linear-gradient(155deg,#222428,#151719); border: 1px solid var(--steel); padding: clamp(20px,4vw,38px); margin: 0 0 20px; }
+.procedure-card h2 { margin-top: 0; }
+.procedure-card p { margin-bottom: 0; }
+body > section:last-of-type { margin-top: auto; }
+.site-footer { border-top: 1px solid var(--steel); background: #121315; padding: 25px 16px !important; margin: 0 !important; }
+.site-footer p { color: var(--muted) !important; text-align: center; font-size: .9rem; margin: 0; }
+@media (max-width: 767px) {
+    .site-header { justify-content: center !important; }
+    .site-header .nav { width: 100%; }
+    .site-header .nav-link { padding: 10px 9px !important; font-size: 1.02rem; letter-spacing: .025em; }
+    .container { padding-inline: 12px; }
+    .home-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .home-hero,.content-shell { padding-inline: 16px !important; }
+    .timeline { padding-left: 16px; }
+    .timeline > p { padding: 16px; }
+    .timeline > p::before { left: -24px; }
+    .history-main > section { padding-inline: 16px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .home-hero,.content-shell,.history-main { animation: reveal .35s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,*::before,*::after { animation: none !important; transition: none !important; }
+}
+.flight-directory > p:nth-of-type(3) a {
+    display: inline-block;
+    color: var(--silver);
+    background: #202226;
+    padding: .3rem .7rem;
+    margin: .18rem 0;
+    border: 1px solid var(--steel);
+    text-decoration: none;
+    word-spacing: normal;
+}
+.flight-directory > p:nth-of-type(3) a:hover { color: #fff; border-color: var(--signal); }
